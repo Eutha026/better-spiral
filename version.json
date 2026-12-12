@@ -5,8 +5,8 @@
   "minHostVersion": "24.0",
   "zip": "https://github.com/Eutha026/better-spiral/releases/latest/download/better-spiral-1.0.0.zip",
   "zipFallback": "https://cdn.jsdelivr.net/gh/Eutha026/better-spiral@latest/dist/better-spiral-1.0.0.zip",
-  "sha256": "c706c657b5ac2aaaae613fc36a3217ba228af3484193b6fbabbf351791af0025",
-  "size": 70515,
+  "sha256": "64cf31dedcfc45248cd453f1665c049c87a7846f76fc4b212985e407486d2146",
+  "size": 74697,
   "pubDate": "2026-12-13",
   "notes": "首个正式版：三种螺线、多钉约束、脱钉点自动选点、预设、检查更新；修复「顺」向下拖脱钉点反向。",
   "homepage": "https://github.com/Eutha026/better-spiral"
