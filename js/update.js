@@ -30,7 +30,6 @@
          3) Release 资产：github.com 主机，302 到 objects.githubusercontent，国内常超时。
          4) 仓库清单：/raw/ 再跳 raw.githubusercontent，国内基本不可直连。
          注意：@main 分支路径曾被 jsDelivr 缓存成两周前的旧版本，永远不要再用。 */
-      'https://eutha026.github.io/better-spiral/version.json',
       'https://cdn.jsdelivr.net/gh/Eutha026/better-spiral@latest/version.json',
       'https://github.com/Eutha026/better-spiral/releases/latest/download/version.json',
       'https://raw.githubusercontent.com/Eutha026/better-spiral/main/version.json'
