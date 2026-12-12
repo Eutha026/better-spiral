@@ -1,0 +1,12 @@
+﻿var b = window.__bs, st = b.st;
+st.family='arch'; st.center={x:0,y:300}; st.rEnd=180; st.thetaV=0; st.turns=3; st.arms=3;
+st.pinMode='tag'; st.multi=false; st.pinIdx=0; st.cutFrac=0.2; st.adjust=true; st.ref=null;
+st.pins=[{pin:{x:260,y:300},handle:{x:320,y:360},kind:'abs',linked:false}];
+b.draw();
+out('handleDoc=' + JSON.stringify(b.handleDoc(0)));
+out('gripPts=' + JSON.stringify(b.gripPts()));
+out('d2s(320,360)=' + JSON.stringify(b.d2s(320,360)));
+out('pinDocPt=' + JSON.stringify(b.pinDocPt(0)));
+var gp=b.gripPts();
+if (gp && gp.c2) out('s2d(gp.c2)=' + JSON.stringify(b.s2d(gp.c2.x, gp.c2.y)));
+if (gp && gp.p) out('s2d(gp.p)=' + JSON.stringify(b.s2d(gp.p.x, gp.p.y)));

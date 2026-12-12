@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>更好的螺旋</title>
+<link rel="stylesheet" href="css/main.css?v=1.0.0">
+</head>
+<body>
+<div class="app">
+  <!-- ---------------------------------------------------------- 左：参数 -->
+  <div class="panel">
+    <div class="head">
+      <span class="ttl">更好的螺旋</span>
+      <button class="pname" id="btn-pname" title="预设">无预设</button>
+    </div>
+
+    <div class="scroll">
+      <section>
+        <div class="row">
+          <label>曲线族</label>
+          <div class="pills" id="seg-family">
+            <button data-v="arch">阿基米德</button>
+            <button data-v="log">对数</button>
+            <button data-v="fermat">费马</button>
+          </div>
+        </div>
+        <div class="row">
+          <label>圈数</label>
+          <span class="numwrap">
+            <input class="num" id="in-turns" type="text" inputmode="decimal" value="3">
+            <span class="unit">圈</span>
+            <span class="hint" id="hint-turns" hidden></span>
+          </span>
+        </div>
+        <div class="row" id="row-growth" hidden>
+          <label>每圈放大</label>
+          <span class="numwrap">
+            <input class="num" id="in-growth" type="text" inputmode="decimal" value="6.854">
+            <span class="hint" id="hint-growth">黄金 6.854</span>
+          </span>
+        </div>
+        <div class="row">
+          <label>臂数</label>
+          <span class="numwrap">
+            <input class="num" id="in-arms" type="text" inputmode="numeric" value="3">
+            <span class="unit">条</span>
+          </span>
+        </div>
+        <div class="row">
+          <label>旋转方向</label>
+          <div class="sw" id="sw-dir" title="旋转方向"><i></i><span class="lbl">逆</span></div>
+        </div>
+        <div class="row">
+          <label>交替镜像</label>
+          <div class="sw" id="sw-mirror" title="相邻臂镜像"><i></i><span class="lbl">关</span></div>
+        </div>
+      </section>
+
+      <section>
+        <h3>约束钉</h3>
+        <div class="row" id="row-pinlist" hidden>
+          <div class="pinlist" id="pin-list"></div>
+        </div>
+        <div class="hint" id="pin-hint">双击画布召唤钉 · 长按约束钉进入多钉模式 · Delete 删钉</div>
+        <div class="row" id="row-autocut" hidden>
+          <label>脱钉点</label>
+          <button class="cutbtn" id="btn-autocut" title="在当前朝向下找一个不绕圈的脱钉点；连最直的也要转超过 60° 就报失败">自动选点</button>
+          <button class="cutbtn" id="btn-cutall" title="给每一条臂各跑一次自动选点" hidden>全部选点</button>
+        </div>
+      </section>
+
+      <div class="refbar">
+        <button class="mini" id="btn-ref" title="把当前选区的锚点与骨架读进来当参考">刷新选区</button>
+        <button class="mini" id="btn-reftog" disabled>隐藏</button>
+        <span class="hint" id="ref-info">参考：无</span>
+      </div>
+
+      <div class="sig">By Eutha &amp; 大肥鱼施工队 · <span id="sig-ver">ver 0.5.16</span></div>
+      <div class="upd">
+        <span class="msg" id="upd-msg"></span>
+        <button id="btn-upd">检查更新</button>
+      </div>
+    </div>
+
+    <div class="achk" id="applyChk">应用后这里会显示回执（写入条数、图层、包围盒）</div>
+
+    <div class="ft">
+      <button class="primary" id="btn-apply" disabled>应用</button>
+      <button id="btn-save">保存预设</button>
+    </div>
+  </div>
+
+  <!-- ---------------------------------------------------------- 右：预览 -->
+  <div class="stage" id="stage">
+    <div id="dbg"></div>
+    <button id="dbg-copy" title="复制全精度数值（调试层全量档可见）">⧉</button>
+    <canvas id="cv"></canvas>
+    <button class="fitbtn" id="btn-fit" title="视野自适应：把参考与螺线一起框进来">⤢</button>
+    <div class="stage-hint" id="stage-hint">
+      在画板上<b>点一下</b>定圆心，再<b>拖一下</b>定大小与朝向
+    </div>
+    <div class="stage-foot" id="stage-foot"></div>
+      <span class="lk" id="lastkey"></span>
+  </div>
+
+  <!-- ---------------------------------------------------------- 抽屉：预设 -->
+  <div id="drawer">
+    <div class="dhead">
+      <span>预设</span><span class="cnt" id="p-count">0</span>
+      <button class="x" id="btn-dclose">✕</button>
+    </div>
+    <input class="dfilter" id="p-filter" placeholder="筛选预设…">
+    <div class="dlist" id="p-list"></div>
+  </div>
+</div>
+
+<div id="mask">
+  <div class="dlg">
+    <h4 id="dlg-title">保存预设</h4>
+    <input id="dlg-input" maxlength="24" placeholder="预设名称">
+    <div class="acts">
+      <button id="dlg-cancel">取消</button>
+      <button class="primary" id="dlg-ok">确定</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script src="src/spiral-core.js?v=1.0.0"></script>
+<script src="js/update.js?v=1.0.0"></script>
+<script src="js/main.js?v=1.0.0"></script>
+</body>
+</html>

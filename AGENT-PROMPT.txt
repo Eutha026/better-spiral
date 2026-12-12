@@ -1,0 +1,35 @@
+我在给你一个 Adobe Illustrator 扩展包【更好的螺旋】（CEP 面板）。
+请直接把它装好，装完用三句话汇报。这个包是自包含的：按下面做，不需要再问我任何东西。
+
+一、解压
+- 先把压缩包解到一个临时目录（例如 %TEMP%\spiral-kit）。解压后应当看到：
+  AGENT-PROMPT.txt、install.ps1、extension\、README.md
+- 解压路径带中文也没关系，脚本按 UTF-8 处理。
+
+二、安装
+- 在解压目录里执行：
+    powershell -ExecutionPolicy Bypass -File .\install.ps1
+- 脚本会依次做：
+  1) 检测本机是否装了 Illustrator 2020（v24）或更高：读注册表 App Paths，
+     再退回扫描 C:\Program Files\Adobe 下
+  2) 把 extension\ 全部复制到
+     %APPDATA%\Adobe\CEP\extensions\com.eutha.betterspiral
+     （当前用户目录，不需要管理员权限）
+  3) 向 HKCU\Software\Adobe\CSXS.5 ~ CSXS.20 写入 PlayerDebugMode=1
+     这是「未签名 CEP 扩展」的调试开关
+  4) 校验目标目录里的 CSXS\manifest.xml 是否含 com.eutha.betterspiral
+- 只复制或只看计划（-DryRun）或卸载（-Uninstall）
+- 退出码非 0 时不要自己重试，把报错原样转述给用户；不要用管理员权限强装。
+
+三、装完要验证（你自己做）
+- 目录存在，且 com.eutha.betterspiral\CSXS\manifest.xml 内容正确
+- 注册表 HKCU\Software\Adobe\CSXS.12 里 PlayerDebugMode = 1
+
+四、要转述给用户的一句话
+- 请完全退出 Illustrator（不是关窗口），重新打开，然后在菜单「窗口 > 扩展功能 > 更好的螺旋」里打开面板。
+- 首次使用：面板右边是画板预览，先在上面点一下定圆心，再拖一下定大小与朝向，然后点「应用」。
+
+五、契约
+- 只允许写 %APPDATA%\Adobe\CEP\extensions\com.eutha.betterspiral 和 HKCU\Software\Adobe\CSXS.*
+- 不要动用户文档，不要自动启动 Illustrator，不要碰任何密钥，不要写日志到别处。
+- 三句汇报说清：装到哪个目录 · 检测到的 Illustrator 版本 · 用户接下来要手动做什么。

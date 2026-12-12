@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>更好的螺旋 · 面板稿 v6</title>
+<style>
+  :root{
+    --bg:#232323; --bg2:#2b2b2b; --bg3:#333; --line:#3d3d3d;
+    --fg:#d8d8d8; --fg2:#9a9a9a; --accent:#3f8cff; --warn:#ffb454;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#151515;font:12px/1.5 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--fg);
+       display:flex;gap:22px;padding:20px;align-items:flex-start;justify-content:center}
+  .wrap{width:372px}
+  .win{display:flex;flex-direction:row;background:var(--bg);border-radius:7px;overflow:hidden;
+       box-shadow:0 6px 22px rgba(0,0,0,.5);height:600px}
+  .main{width:372px;flex:0 0 372px;display:flex;flex-direction:column;overflow-y:auto}
+  .drawer{flex:0 0 300px;display:flex;flex-direction:column;background:var(--bg2);border-left:1px solid var(--line)}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:8px;
+         padding:7px 10px;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:6px;font-weight:600;font-size:11.5px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .preset-btn{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .sec{padding:7px 10px 9px;border-bottom:1px solid var(--line)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px;margin:4px 0}
+  .row>label{color:var(--fg2);white-space:nowrap}
+  button{font:inherit;color:var(--fg);background:var(--bg3);border:1px solid var(--line);
+         border-radius:4px;padding:3px 9px;cursor:default}
+  button.primary{background:#2d5fa8;border-color:#3f7bd0;color:#fff}
+  button.mini{padding:1px 7px;font-size:11px}
+  button.mini.ghost{background:#2f2f2f;color:#c9a0a0;border-color:#4a3a3a}
+
+  .seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .seg span{padding:2px 11px;color:var(--fg2)}
+  .seg .on{background:var(--accent);color:#fff}
+  .pills{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+  .pills span{padding:2px 8px;color:var(--fg2)}
+  .pills .on{background:var(--accent);color:#fff}
+
+  .num input{width:52px;background:#1d1d1d;border:1px solid var(--line);border-radius:3px;color:var(--fg);
+             padding:3px 7px;text-align:right;font:inherit;outline:none}
+  .num input:focus{border-color:var(--accent)}
+  .row.dis>label{color:#6b6e74}
+  .num input:disabled{background:#1a1b1e;border-color:#2a2c30;color:#6b6e74;
+                      -webkit-text-fill-color:#6b6e74;cursor:not-allowed;opacity:.9}
+  .val{color:var(--fg2);font-size:11px;white-space:nowrap}
+  .chk{display:flex;align-items:center;gap:6px;color:var(--fg)}
+  .box{width:13px;height:13px;border:1px solid #6a6a6a;border-radius:3px;background:#1d1d1d}
+  .sw{position:relative;width:46px;height:20px;border-radius:10px;background:#1d1d1d;border:1px solid var(--line)}
+  .sw .knob{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--accent)}
+  .sw.on .knob{left:auto;right:2px}
+  .sw .lbl{position:absolute;top:2px;right:6px;font-size:10px;line-height:14px;color:#9a9a9a}
+  .sw.on .lbl{right:auto;left:6px;color:#c9d4e0}
+  .radios{display:flex;gap:16px}
+  .rad{display:flex;align-items:center;gap:6px;color:var(--fg)}
+  .rdot{width:12px;height:12px;border:1px solid #7a7a7a;border-radius:50%;background:#1d1d1d;position:relative}
+  .rdot.on:after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--accent)}
+  .wide{display:block;flex:1;padding:5px 0;text-align:center;color:#c9c9c9}
+
+  .upd{padding:5px 10px 8px;font-size:11px;color:#8a9099}
+  .urow{display:flex;align-items:center;gap:7px}
+  .ver{color:#6f7378;letter-spacing:.3px;margin-top:1px}
+  .upd-msg{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .urow button{margin-left:auto}
+  .sig{color:#6f7378;font-size:10.5px}
+  .radios.slot{display:grid;grid-template-columns:98px 98px;width:196px;margin-left:auto;gap:0}
+
+  .ft{display:flex;gap:8px;padding:10px;margin-top:auto;background:var(--bg)}
+  .cap{color:#8a8a8a;font-size:11px;padding:9px 4px 0;line-height:1.7}
+
+  .dhead{display:flex;align-items:center;gap:6px;padding:8px;min-height:36px;border-bottom:1px solid var(--line)}
+  .dtitle{font-size:11px;color:var(--fg2)}
+  .pcount{color:#7fb6ff;font-size:11px}
+  .dhead button.mini{margin-left:auto}
+  .dfilter{padding:6px 8px}
+  .dfilter input{width:100%;font:inherit;color:var(--fg);background:#1e1e1e;border:1px solid var(--line);
+                 border-radius:4px;padding:4px 7px}
+  .plist{flex:1 1 0;min-height:0;overflow:auto;padding:0 8px 6px}
+  .prow{display:flex;align-items:center;gap:6px;padding:7px 2px;border-bottom:1px solid #373737}
+  .prow.active{background:rgba(127,182,255,.10);border-radius:3px}
+  .pname{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+         text-align:left;background:none;border:none;color:var(--fg);padding:2px 0}
+  .prow.active .pname{color:#cfe2ff}
+  .pmeta{flex:0 0 auto;color:#8b8b8b;font-size:11px}
+</style>
+</head>
+<body>
+
+<!-- 屏 1：默认（无钉，滚轮调值） -->
+<div class="wrap">
+  <div class="win">
+    <div class="main">
+      <header>
+        <div class="brand"><span class="dot"></span>更好的螺旋</div>
+        <button class="preset-btn">浏览预设</button>
+      </header>
+
+      <div class="sec">
+        <div class="row">
+          <label>曲线族</label>
+          <div class="seg"><span class="on">阿基米德</span><span>对数</span><span>费马</span></div>
+        </div>
+        <div class="row">
+          <label>圈数</label>
+          <div class="num"><input value="3.0" title="滚轮或 ↑↓ 调整"></div>
+        </div>
+        <div class="row" style="gap:6px">
+          <label>锚点密度</label>
+          <div class="val">73/臂 · 共 219</div>
+          <div class="pills" style="margin-left:auto"><span>精简</span><span class="on">标准</span><span>精细</span></div>
+        </div>
+        <div class="row">
+          <label>旋向</label>
+          <div class="sw on"><i class="knob"></i><span class="lbl">逆</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="row">
+          <label>臂数</label>
+          <div class="num"><input value="3" title="滚轮或 ↑↓ 调整"></div>
+        </div>
+        <div class="row">
+          <label>镜像</label>
+          <div class="chk"><div class="box"></div>交替镜像</div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="row"><label>圆心</label><button>点选</button></div>
+      </div>
+
+      <div class="sec">
+        <div class="row">
+          <label>约束钉</label>
+          <div class="val">未钉</div>
+        </div>
+        <div class="row">
+          <div class="radios slot">
+            <div class="rad"><div class="rdot on"></div>末端收在</div>
+            <div class="rad"><div class="rdot"></div>中段经过</div>
+          </div>
+        </div>
+        <div class="row"><button class="wide">＋ 点一下画布，钉住曲线</button></div>
+      </div>
+
+      <div class="upd">
+        <div class="urow"><span class="sig">By Eutha &amp; 大肥鱼施工队 · ver 1.0</span><button class="mini ghost">检查更新</button></div>
+        <div class="ver">v0.1.0</div>
+      </div>
+
+      <div class="ft">
+        <button class="primary" style="flex:1;padding:5px 0">应用</button>
+        <button style="flex:1;padding:5px 0">保存预设</button>
+      </div>
+    </div>
+  </div>
+  <div class="cap">① 圈数 / 臂数去掉了上下按钮，改成框内滚轮（获得焦点后才响应）</div>
+</div>
+
+<!-- 屏 2：对数 + 中段经过（圈数灰显禁滚） -->
+<div class="wrap" style="width:672px">
+  <div class="win">
+    <div class="main">
+      <header>
+        <div class="brand"><span class="dot"></span>更好的螺旋</div>
+        <button class="preset-btn">黄金螺旋</button>
+      </header>
+
+      <div class="sec">
+        <div class="row">
+          <label>曲线族</label>
+          <div class="seg"><span>阿基米德</span><span class="on">对数</span><span>费马</span></div>
+        </div>
+        <div class="row">
+          <label>每圈放大</label>
+          <div class="num"><input value="6.854" title="滚轮或 ↑↓ 调整"></div>
+        </div>
+        <div class="row dis">
+          <label>圈数</label>
+          <div class="num"><input value="4.5" disabled></div>
+        </div>
+        <div class="row" style="gap:6px">
+          <label>锚点密度</label>
+          <div class="val">109/臂 · 共 327</div>
+          <div class="pills" style="margin-left:auto"><span>精简</span><span class="on">标准</span><span>精细</span></div>
+        </div>
+        <div class="row">
+          <label>旋向</label>
+          <div class="sw on"><i class="knob"></i><span class="lbl">逆</span></div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="row">
+          <label>臂数</label>
+          <div class="num"><input value="3" title="滚轮或 ↑↓ 调整"></div>
+        </div>
+        <div class="row">
+          <label>镜像</label>
+          <div class="chk"><div class="box"></div>交替镜像</div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="row"><label>圆心</label><button>点选</button></div>
+      </div>
+
+      <div class="sec">
+        <div class="row">
+          <label>约束钉</label>
+          <div class="val">已钉 1 处 · 跟随 3 条臂</div>
+        </div>
+        <div class="row">
+          <div class="radios slot">
+            <div class="rad"><div class="rdot"></div>末端收在</div>
+            <div class="rad"><div class="rdot on"></div>中段经过</div>
+          </div>
+        </div>
+        <div class="row">
+          <label>模式</label>
+          <div class="radios slot">
+            <div class="rad"><div class="rdot on"></div>对称</div>
+            <div class="rad"><div class="rdot"></div>逐个</div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="wide">＋ 重新钉</button>
+          <button class="mini" style="margin-left:6px">移除</button>
+        </div>
+      </div>
+
+      <div class="upd">
+        <div class="urow"><span class="sig">By Eutha &amp; 大肥鱼施工队 · ver 1.0</span><button class="mini ghost">检查更新</button></div>
+        <div class="ver">v0.1.0</div>
+      </div>
+
+      <div class="ft">
+        <button class="primary" style="flex:1;padding:5px 0">应用</button>
+        <button style="flex:1;padding:5px 0">重命名</button>
+      </div>
+    </div>
+
+    <aside class="drawer">
+      <div class="dhead"><span class="dtitle">预设</span><span class="pcount">6</span><button class="mini ghost">✕</button></div>
+      <div class="dfilter"><input placeholder="筛选预设…"></div>
+      <div class="plist">
+        <div class="prow active"><button class="pname">黄金螺旋</button><span class="pmeta">对数 · 4.5 圈</span><button class="mini ghost">×</button></div>
+        <div class="prow"><button class="pname">细密回纹</button><span class="pmeta">阿基米德 · 8 圈</span><button class="mini ghost">×</button></div>
+        <div class="prow"><button class="pname">稀疏三臂</button><span class="pmeta">阿基米德 · 2 圈</span><button class="mini ghost">×</button></div>
+        <div class="prow"><button class="pname">双旋对转</button><span class="pmeta">对数 · 4 圈</span><button class="mini ghost">×</button></div>
+        <div class="prow"><button class="pname">新建预设1</button><span class="pmeta">费马 · 3 圈</span><button class="mini ghost">×</button></div>
+        <div class="prow"><button class="pname">超密六臂</button><span class="pmeta">阿基米德 · 12 圈</span><button class="mini ghost">×</button></div>
+      </div>
+    </aside>
+  </div>
+  <div class="cap">② 中段经过时圈数由约束钉解出，所以灰显、不可滚；签名吸附在约束钉块下方</div>
+</div>
+
+</body>
+</html>
